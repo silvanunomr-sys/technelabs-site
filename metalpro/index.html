@@ -557,13 +557,12 @@ document.getElementById('usersUp').addEventListener('click', () => {
 // Subscribe button — go to Supabase stripe-subscribe function
 document.getElementById('subscribeBtn').addEventListener('click', (e) => {
   e.preventDefault();
+  // email is collected by Stripe Checkout — no need to pass it here
   const params = new URLSearchParams({
     extra_users: extraUsers,
-    locale: 'pt',
     success_url: 'https://technelabs.pt/metalpro/?subscrito=1',
     cancel_url: 'https://technelabs.pt/metalpro/'
   });
-  // Redirect to stripe-subscribe Edge Function
   window.location.href = 'https://rylcgzwtsfechfgnueqs.supabase.co/functions/v1/stripe-subscribe?' + params.toString();
 });
 
