@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<title>MetalPro — Gestão de Oficinas de Metalomecânica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MetalPro é o software de gestão completo para oficinas de metalomecânica — orçamentos, ordens de fabrico, stock e faturação numa só app Android.">
+<meta name="keywords" content="software gestão metalomecânica, app oficina metalomecânica, orçamentos metalomecânica, ordens de fabrico, gestão stock, MetalPro, Android">
+<meta name="author" content="Technelabs">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://technelabs.pt/metalpro/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://technelabs.pt/metalpro/">
+<meta property="og:title" content="MetalPro — Gestão de Oficinas de Metalomecânica">
+<meta property="og:description" content="Orçamentos, ordens de fabrico, stock e faturação numa só app Android. Desenvolvido para metalomecânica, testado na indústria real.">
+<meta property="og:image" content="https://technelabs.pt/og-image.png">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="Technelabs">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root {
+  --bg:      #0a1626;
+  --bg2:     #0d1d33;
+  --bg3:     #0f2340;
+  --fg:      #e8eff7;
+  --fg2:     #8ea3ba;
+  --fg3:     #5f748c;
+  --accent:  #7fb2e0;
+  --border:  rgba(140,180,220,0.18);
+  --grid:    rgba(140,180,220,0.07);
+  --radius:  4px;
+  color-scheme: dark;
+  --font-head: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:#f0f4f8;--bg2:#ffffff;--bg3:#e4ecf4;
+    --fg:#0a1626;--fg2:#3a5068;--fg3:#6a8099;
+    --accent:#2e6aa8;--border:rgba(10,22,38,0.14);--grid:rgba(10,22,38,0.05);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"] {
+  --bg:#f0f4f8;--bg2:#ffffff;--bg3:#e4ecf4;
+  --fg:#0a1626;--fg2:#3a5068;--fg3:#6a8099;
+  --accent:#2e6aa8;--border:rgba(10,22,38,0.14);--grid:rgba(10,22,38,0.05);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--font-body);
+  font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.bg-grid{
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.wrap{max-width:1160px;margin:0 auto;width:100%;}
+
+/* Nav */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);}
+.logo-wordmark{font-family:var(--font-head);font-weight:800;font-size:20px;letter-spacing:0.08em;line-height:1;}
+.logo-wordmark .labs{color:var(--accent);}
+nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:100;
+  background:rgba(10,22,38,0.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) nav{background:rgba(240,244,248,0.94);}}
+:root[data-theme="light"] nav{background:rgba(240,244,248,0.94);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding-block:16px;}
+.nav-links{display:flex;gap:20px;align-items:center;}
+.nav-link{
+  color:var(--fg2);text-decoration:none;font-family:var(--font-mono);
+  font-size:11px;letter-spacing:0.1em;font-weight:500;transition:color .15s;text-transform:uppercase;
+}
+.nav-link:hover{color:var(--fg);}
+.nav-cta{color:var(--bg)!important;background:var(--accent);padding:7px 14px;font-weight:500!important;transition:opacity .15s!important;}
+.nav-cta:hover{opacity:0.85!important;}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;font-family:var(--font-mono);font-size:12px;
+  letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+  text-decoration:none;cursor:pointer;transition:all .15s;border:none;
+}
+.btn-primary{background:var(--accent);color:var(--bg);}
+.btn-primary:hover{opacity:0.88;}
+.btn-secondary{background:transparent;color:var(--fg);border:1px solid var(--border);}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.btn-lg{padding:16px 32px;font-size:13px;}
+
+/* Hero */
+.hero{padding-block:80px 72px;position:relative;overflow:hidden;}
+.hero-corners::before,.hero-corners::after{
+  content:'';position:absolute;width:24px;height:24px;
+  border-color:var(--border);border-style:solid;
+}
+.hero-corners::before{top:32px;left:32px;border-width:1px 0 0 1px;}
+.hero-corners::after{top:32px;right:32px;border-width:1px 1px 0 0;}
+.hero-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1100px;margin:0 auto;}
+.hero-content{}
+.hero-sheet{display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg3);margin-bottom:20px;}
+h1{font-family:var(--font-head);font-size:clamp(32px,4.5vw,54px);font-weight:800;line-height:1.08;letter-spacing:-0.5px;text-wrap:balance;margin-bottom:20px;}
+h1 em{font-style:normal;color:var(--accent);}
+.hero-sub{font-size:16px;color:var(--fg2);line-height:1.7;max-width:460px;margin-bottom:36px;text-wrap:balance;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* App mockup */
+.hero-mockup{position:relative;display:flex;justify-content:center;align-items:center;}
+.mockup-phone{
+  width:220px;height:420px;background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:28px;position:relative;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.5),0 0 0 1px rgba(127,178,224,0.08);
+}
+.mockup-phone::before{
+  content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:60px;height:5px;background:var(--border);border-radius:3px;
+}
+.mockup-screen{position:absolute;inset:28px 10px 10px;background:var(--bg2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.ms-topbar{background:var(--accent);height:40px;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;}
+.ms-topbar-dot{width:7px;height:7px;border-radius:50%;background:rgba(10,22,38,0.4);}
+.ms-topbar-title{font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--bg);letter-spacing:0.1em;text-transform:uppercase;}
+.ms-body{padding:10px;display:flex;flex-direction:column;gap:7px;flex:1;overflow:hidden;}
+.ms-card{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;}
+.ms-card-label{font-family:var(--font-mono);font-size:7px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg3);margin-bottom:4px;}
+.ms-card-val{font-family:var(--font-head);font-size:16px;font-weight:800;color:var(--fg);line-height:1;}
+.ms-card-sub{font-size:8px;color:var(--fg2);margin-top:2px;}
+.ms-row{display:flex;gap:7px;}
+.ms-row .ms-card{flex:1;}
+.ms-list{background:var(--bg3);border:1px solid var(--border);border-radius:6px;overflow:hidden;flex:1;}
+.ms-list-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--border);}
+.ms-list-item:last-child{border-bottom:none;}
+.ms-li-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+.ms-li-text{font-size:8px;color:var(--fg2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ms-li-badge{font-family:var(--font-mono);font-size:7px;color:var(--accent);border:1px solid rgba(127,178,224,0.3);padding:1px 5px;border-radius:2px;white-space:nowrap;}
+.mockup-glow{
+  position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(127,178,224,0.12) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.phone-float{animation:phoneFloat 4s ease-in-out infinite;}
+@keyframes phoneFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* Sections */
+.section{padding-block:72px;}
+.section-header{margin-bottom:48px;}
+.sheet-num{font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px;}
+h2{font-family:var(--font-head);font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.3px;text-wrap:balance;margin-bottom:14px;}
+.section-sub{font-size:15px;color:var(--fg2);max-width:500px;line-height:1.65;}
+.divider{height:1px;background:var(--border);}
+
+/* Features grid */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.feature-card{background:var(--bg);padding:28px 24px;position:relative;}
+.feature-card::before{content:attr(data-ref);position:absolute;top:12px;right:14px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;color:var(--fg3);}
+.feature-icon{font-size:22px;margin-bottom:14px;display:block;}
+.feature-card h3{font-family:var(--font-head);font-weight:800;font-size:16px;margin-bottom:10px;}
+.feature-card p{font-size:14px;color:var(--fg2);line-height:1.6;}
+
+/* Specs */
+.specs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:48px;}
+.spec-val{font-family:var(--font-head);font-weight:800;font-size:38px;color:var(--accent);letter-spacing:-1px;line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums;}
+.spec h4{font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg);margin-bottom:8px;}
+.spec p{font-size:14px;color:var(--fg2);line-height:1.6;}
+
+/* Pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+.pricing-card{background:var(--bg2);padding:40px 36px;position:relative;}
+.pricing-card.featured{background:var(--bg3);}
+.pricing-badge{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(127,178,224,0.4);padding:3px 10px;display:inline-block;margin-bottom:20px;}
+.pricing-name{font-family:var(--font-head);font-weight:800;font-size:22px;margin-bottom:8px;}
+.pricing-desc{font-size:14px;color:var(--fg2);line-height:1.6;margin-bottom:28px;}
+.pricing-price{margin-bottom:28px;}
+.pricing-amount{font-family:var(--font-head);font-weight:800;font-size:40px;color:var(--accent);line-height:1;letter-spacing:-1px;}
+.pricing-period{font-family:var(--font-mono);font-size:11px;color:var(--fg3);margin-top:4px;letter-spacing:0.08em;}
+.pricing-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.pricing-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--fg2);}
+.pricing-list li::before{content:'→';font-family:var(--font-mono);color:var(--accent);flex-shrink:0;margin-top:2px;}
+.pricing-note{font-family:var(--font-mono);font-size:11px;color:var(--fg3);letter-spacing:0.06em;margin-top:16px;}
+.pricing-ref{position:absolute;top:14px;right:16px;font-family:var(--font-mono);font-size:10px;color:var(--fg3);letter-spacing:0.1em;}
+
+/* Users counter */
+.users-row{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.users-label{font-family:var(--font-mono);font-size:11px;color:var(--fg3);letter-spacing:0.1em;text-transform:uppercase;}
+.users-controls{display:flex;align-items:center;gap:0;border:1px solid var(--border);}
+.users-btn{background:transparent;border:none;color:var(--fg2);font-family:var(--font-mono);font-size:16px;width:36px;height:36px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;}
+.users-btn:hover{color:var(--accent);background:rgba(127,178,224,0.08);}
+.users-count{font-family:var(--font-head);font-weight:800;font-size:18px;color:var(--fg);min-width:36px;text-align:center;line-height:36px;}
+.total-price{margin-bottom:28px;}
+.total-label{font-family:var(--font-mono);font-size:11px;color:var(--fg3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+.total-amount{font-family:var(--font-head);font-weight:800;font-size:32px;color:var(--accent);letter-spacing:-0.5px;}
+.total-period{font-family:var(--font-mono);font-size:11px;color:var(--fg3);display:block;margin-top:2px;}
+.iva-note{font-family:var(--font-mono);font-size:10px;color:var(--fg3);margin-top:4px;letter-spacing:0.06em;}
+
+/* CTA band */
+.cta-band{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-block:72px;text-align:center;position:relative;overflow:hidden;}
+.cta-band h2{margin-bottom:12px;}
+.cta-band p{color:var(--fg2);font-size:15px;margin-bottom:32px;}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* Footer */
+footer{padding-block:40px;border-top:1px solid var(--border);}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.footer-copy{font-family:var(--font-mono);font-size:11px;color:var(--fg3);margin-top:10px;letter-spacing:0.08em;}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg3);text-decoration:none;transition:color .15s;}
+.footer-links a:hover{color:var(--accent);}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-up-d1{transition-delay:.1s;}
+.fade-up-d2{transition-delay:.2s;}
+.fade-up-d3{transition-delay:.3s;}
+.fade-up-d4{transition-delay:.4s;}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:48px;}
+  .hero-content{text-align:center;}
+  .hero-sub{margin-left:auto;margin-right:auto;}
+  .hero-actions{justify-content:center;}
+  .hero-mockup{justify-content:center;}
+}
+@media(max-width:600px){
+  .nav-link:not(.nav-cta){display:none;}
+  h1{font-size:30px;}
+  .features-grid{grid-template-columns:1fr;}
+  .specs-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .footer-inner{flex-direction:column;}
+  .mockup-phone{width:180px;height:340px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-wordmark" style="display:flex;align-items:center;gap:0;"><svg width="21" height="20" viewBox="0 0 100 75" style="display:inline-block;position:relative;top:-3.5px;margin-right:1px" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="square" d="M10 20H90 M50 20V55Q50 72 68 72H82"/></svg>ECHNE<span class="labs">LABS</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
+      <a href="#precos" class="nav-link">Preços</a>
+      <a href="../privacidade.html" class="nav-link">Privacidade</a>
+      <a href="mailto:info@technelabs.pt" class="nav-link nav-cta">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero bg-grid hero-corners">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-sheet fade-up">DWG-P01 · METALPRO · REV. A</div>
+        <h1 class="fade-up fade-up-d1">Gestão completa para<br><em>oficinas de metalomecânica</em></h1>
+        <p class="hero-sub fade-up fade-up-d2">Orçamentos, ordens de fabrico, clientes, stock e faturação — tudo numa só app Android, sem complexidade.</p>
+        <div class="hero-actions fade-up fade-up-d3">
+          <a href="#precos" class="btn btn-primary btn-lg">Subscrever agora</a>
+          <a href="https://play.google.com/store/apps/details?id=com.technelabs.metalpro" target="_blank" class="btn btn-secondary btn-lg">Google Play</a>
+        </div>
+      </div>
+      <div class="hero-mockup fade-up fade-up-d2">
+        <div class="mockup-glow"></div>
+        <div class="mockup-phone phone-float">
+          <div class="mockup-screen">
+            <div class="ms-topbar">
+              <div class="ms-topbar-dot"></div>
+              <div class="ms-topbar-title">MetalPro</div>
+            </div>
+            <div class="ms-body">
+              <div class="ms-row">
+                <div class="ms-card">
+                  <div class="ms-card-label">Faturado</div>
+                  <div class="ms-card-val">€18.4k</div>
+                  <div class="ms-card-sub">este mês</div>
+                </div>
+                <div class="ms-card">
+                  <div class="ms-card-label">Em curso</div>
+                  <div class="ms-card-val">7</div>
+                  <div class="ms-card-sub">ordens</div>
+                </div>
+              </div>
+              <div class="ms-list">
+                <div class="ms-list-item">
+                  <div class="ms-li-dot"></div>
+                  <div class="ms-li-text">OF-089 · Metalúrgica P.</div>
+                  <div class="ms-li-badge">Em curso</div>
+                </div>
+                <div class="ms-list-item">
+                  <div class="ms-li-dot"></div>
+                  <div class="ms-li-text">OF-088 · Construções L.</div>
+                  <div class="ms-li-badge">Pendente</div>
+                </div>
+                <div class="ms-list-item">
+                  <div class="ms-li-dot"></div>
+                  <div class="ms-li-text">OF-087 · Ind. Ferreira</div>
+                  <div class="ms-li-badge">Concluído</div>
+                </div>
+                <div class="ms-list-item">
+                  <div class="ms-li-dot"></div>
+                  <div class="ms-li-text">ORC-042 · Maquinaria SA</div>
+                  <div class="ms-li-badge">Aprovado</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Features -->
+<section class="section" id="funcionalidades">
+  <div class="wrap">
+    <div class="section-header fade-up">
+      <div class="sheet-num">SHEET 01 · FUNCIONALIDADES</div>
+      <h2>Tudo o que a tua oficina precisa</h2>
+      <p class="section-sub">Desenvolvido a partir de problemas reais, testado em produção antes de chegar ao mercado.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up" data-ref="F.01">
+        <span class="feature-icon">📋</span>
+        <h3>Orçamentos profissionais</h3>
+        <p>Cria orçamentos detalhados com materiais, mão-de-obra e acabamentos. Exporta em PDF com o teu logótipo e envia diretamente ao cliente.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d1" data-ref="F.02">
+        <span class="feature-icon">⚙️</span>
+        <h3>Ordens de fabrico</h3>
+        <p>Converte orçamentos em ordens de trabalho. Acompanha o estado de cada peça — em espera, em produção, concluída — em tempo real.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d2" data-ref="F.03">
+        <span class="feature-icon">📦</span>
+        <h3>Gestão de stock</h3>
+        <p>Controla materiais e consumíveis. Alertas automáticos quando o stock está abaixo do mínimo definido.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d3" data-ref="F.04">
+        <span class="feature-icon">👥</span>
+        <h3>Gestão de clientes</h3>
+        <p>Base de dados de clientes com histórico completo de orçamentos, ordens de fabrico e faturação. Acesso rápido em qualquer momento.</p>
+      </div>
+      <div class="feature-card fade-up" data-ref="F.05">
+        <span class="feature-icon">🧾</span>
+        <h3>Faturação integrada</h3>
+        <p>Emite faturas e recibos a partir das ordens concluídas. Registo de pagamentos e controlo de dívidas pendentes.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d1" data-ref="F.06">
+        <span class="feature-icon">📱</span>
+        <h3>Android nativo</h3>
+        <p>App desenvolvida para Android, funciona offline e sincroniza automaticamente quando há ligação. Instalação simples via Google Play.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d2" data-ref="F.07">
+        <span class="feature-icon">👤</span>
+        <h3>Multi-utilizador</h3>
+        <p>Adiciona utilizadores à tua conta — cada um com o seu acesso seguro. Ideal para oficinas com chefe de produção, comercial e gestor.</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d3" data-ref="F.08">
+        <span class="feature-icon">📊</span>
+        <h3>Relatórios e análise</h3>
+        <p>Dashboard com faturação do mês, ordens em curso e pendentes. Relatórios exportáveis para acompanhar o crescimento do negócio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Specs -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-header fade-up">
+      <div class="sheet-num">SHEET 02 · ESPECIFICAÇÕES</div>
+      <h2>Feito para a indústria real</h2>
+    </div>
+    <div class="specs-grid">
+      <div class="spec fade-up">
+        <div class="spec-val">100%</div>
+        <h4>Offline ready</h4>
+        <p>Funciona sem internet. Os dados sincronizam quando há ligação — sem perda de trabalho, sem interrupções na oficina.</p>
+      </div>
+      <div class="spec fade-up fade-up-d1">
+        <div class="spec-val">Android</div>
+        <h4>Google Play</h4>
+        <p>Instalação via Google Play Store. Atualizações automáticas. Compatível com Android 8.0 e superior.</p>
+      </div>
+      <div class="spec fade-up fade-up-d2">
+        <div class="spec-val">SaaS</div>
+        <h4>Sem servidores</h4>
+        <p>Subscrição mensal, sem instalações de servidor, sem IT interno. A começar no dia 1.</p>
+      </div>
+      <div class="spec fade-up fade-up-d3">
+        <div class="spec-val">PDF</div>
+        <h4>Documentos profissionais</h4>
+        <p>Exporta orçamentos, ordens de fabrico e faturas em PDF com o teu logótipo e dados de empresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Pricing -->
+<section class="section" id="precos">
+  <div class="wrap">
+    <div class="section-header fade-up">
+      <div class="sheet-num">SHEET 03 · PREÇOS</div>
+      <h2>Preço simples, sem surpresas</h2>
+      <p class="section-sub">Um plano que inclui tudo. Cancela quando quiseres.</p>
+    </div>
+    <div class="pricing-grid fade-up">
+      <!-- Base plan -->
+      <div class="pricing-card featured">
+        <div class="pricing-ref">PLN-01</div>
+        <div class="pricing-badge">● Disponível</div>
+        <div class="pricing-name">MetalPro Base</div>
+        <div class="pricing-desc">Inclui 1 utilizador. Adiciona mais utilizadores conforme precisas, por 9,90&nbsp;€/mês cada.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount">29,90&nbsp;€</div>
+          <div class="pricing-period">/ mês · + IVA · 1 utilizador incluído</div>
+        </div>
+        <ul class="pricing-list">
+          <li>Orçamentos ilimitados com PDF</li>
+          <li>Ordens de fabrico ilimitadas</li>
+          <li>Gestão de stock</li>
+          <li>Gestão de clientes</li>
+          <li>Faturação integrada</li>
+          <li>Relatórios e dashboard</li>
+          <li>Funciona offline</li>
+          <li>Suporte por email</li>
+        </ul>
+
+        <!-- Extra users calculator -->
+        <div style="border-top:1px solid var(--border);padding-top:24px;margin-bottom:24px;">
+          <div class="users-label" style="font-family:var(--font-mono);font-size:11px;color:var(--fg3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">Utilizadores adicionais</div>
+          <div class="users-row">
+            <div class="users-controls">
+              <button class="users-btn" id="usersDown" aria-label="Menos utilizadores">−</button>
+              <div class="users-count" id="usersCount">0</div>
+              <button class="users-btn" id="usersUp" aria-label="Mais utilizadores">+</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--fg3);">× 9,90 €/mês cada</span>
+          </div>
+          <div class="total-price">
+            <div class="total-label">Total mensal</div>
+            <div class="total-amount" id="totalPrice">29,90 €</div>
+            <span class="total-period" id="totalDetail">1 utilizador · sem IVA</span>
+          </div>
+        </div>
+
+        <a href="#" id="subscribeBtn" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Subscrever agora</a>
+        <div class="pricing-note" style="margin-top:12px;">14 dias de período de teste gratuito. Cancela a qualquer momento.</div>
+      </div>
+
+      <!-- Extra users -->
+      <div class="pricing-card">
+        <div class="pricing-ref">PLN-02</div>
+        <div class="pricing-badge" style="color:var(--fg3);border-color:var(--border);">Adicional</div>
+        <div class="pricing-name">Utilizador Extra</div>
+        <div class="pricing-desc">Por cada utilizador adicional além do incluído no plano base. Sem limite de utilizadores.</div>
+        <div class="pricing-price">
+          <div class="pricing-amount">9,90&nbsp;€</div>
+          <div class="pricing-period">/ mês por utilizador · + IVA</div>
+        </div>
+        <ul class="pricing-list">
+          <li>Acesso completo à conta da empresa</li>
+          <li>Login individual e seguro</li>
+          <li>Permissões configuráveis</li>
+          <li>Ideal para: chefe de produção, comercial, gestor</li>
+        </ul>
+        <div style="border-top:1px solid var(--border);padding-top:24px;">
+          <p style="font-size:14px;color:var(--fg2);line-height:1.6;">Adiciona utilizadores extra diretamente na calculadora ao lado — o preço total atualiza automaticamente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-band bg-grid">
+  <div class="wrap">
+    <div class="sheet-num fade-up" style="margin-bottom:16px">SHEET 04 · COMEÇAR</div>
+    <h2 class="fade-up fade-up-d1">Começa o teu período de teste hoje</h2>
+    <p class="fade-up fade-up-d2">14 dias gratuitos. Sem cartão de crédito. Instala, cria a tua conta e começa a gerir a tua oficina.</p>
+    <div class="cta-actions fade-up fade-up-d3">
+      <a href="#precos" class="btn btn-primary btn-lg">Subscrever</a>
+      <a href="mailto:info@technelabs.pt" class="btn btn-secondary btn-lg">Pedir demonstração</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <a href="/" class="logo">
+        <span class="logo-wordmark" style="display:flex;align-items:center;gap:0;"><svg width="21" height="20" viewBox="0 0 100 75" style="display:inline-block;position:relative;top:-3.5px;margin-right:1px" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="square" d="M10 20H90 M50 20V55Q50 72 68 72H82"/></svg>ECHNE<span class="labs">LABS</span></span>
+      </a>
+      <div class="footer-copy">© 2024 Technelabs · NIF 226140814 · Vila Verde, Portugal</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Início</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <a href="mailto:info@technelabs.pt">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Fade-up observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, {threshold: 0.08});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Pricing calculator
+const BASE_PRICE = 29.90;
+const EXTRA_USER_PRICE = 9.90;
+let extraUsers = 0;
+
+function updatePrice() {
+  const total = BASE_PRICE + (extraUsers * EXTRA_USER_PRICE);
+  const totalUsers = 1 + extraUsers;
+  document.getElementById('totalPrice').textContent = total.toLocaleString('pt-PT', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+  document.getElementById('totalDetail').textContent = totalUsers + ' utilizador' + (totalUsers > 1 ? 'es' : '') + ' · sem IVA';
+  document.getElementById('usersCount').textContent = extraUsers;
+
+  // Build Stripe checkout URL with extra users
+  // The subscribe button will redirect to Supabase Edge Function to create a Stripe session
+  const params = new URLSearchParams({
+    extra_users: extraUsers,
+    email: '' // will be filled by Stripe
+  });
+  document.getElementById('subscribeBtn').href = '/api/subscribe?' + params.toString();
+}
+
+document.getElementById('usersDown').addEventListener('click', () => {
+  if (extraUsers > 0) { extraUsers--; updatePrice(); }
+});
+document.getElementById('usersUp').addEventListener('click', () => {
+  if (extraUsers < 10) { extraUsers++; updatePrice(); }
+});
+
+// Subscribe button — go to Supabase stripe-subscribe function
+document.getElementById('subscribeBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  const params = new URLSearchParams({
+    extra_users: extraUsers,
+    locale: 'pt',
+    success_url: 'https://technelabs.pt/metalpro/?subscrito=1',
+    cancel_url: 'https://technelabs.pt/metalpro/'
+  });
+  // Redirect to stripe-subscribe Edge Function
+  window.location.href = 'https://bqkcofrwlllbxumuafas.supabase.co/functions/v1/stripe-subscribe?' + params.toString();
+});
+
+// Show success message if subscrito=1
+if (new URLSearchParams(location.search).get('subscrito') === '1') {
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#1a3a1a;border:1px solid rgba(100,200,100,0.4);color:#90e090;font-family:var(--font-mono);font-size:13px;padding:14px 24px;border-radius:4px;z-index:200;letter-spacing:0.08em;';
+  banner.textContent = '✓ Subscrição ativa! Instala o MetalPro no Google Play e faz login.';
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 8000);
+}
+</script>
+</body>
+</html>
