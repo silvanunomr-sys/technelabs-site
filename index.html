@@ -259,6 +259,13 @@ h2{font-family:var(--font-head);font-size:clamp(26px,3.5vw,38px);font-weight:800
 .divider{height:1px;background:var(--border);}
 
 /* ── Specs ── */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;}
+.contact-item{border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+.contact-item h4{font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg3);}
+.contact-val{font-family:var(--font-head);font-size:18px;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.4;word-break:break-word;}
+.contact-val:hover{color:var(--accent);}
+.contact-copy{font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;background:none;border:1px solid var(--border);color:var(--fg2);padding:5px 10px;cursor:pointer;}
+.contact-copy:hover{border-color:var(--accent);color:var(--accent);}
 .specs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:48px;}
 .spec-val{font-family:var(--font-head);font-weight:800;font-size:38px;color:var(--accent);letter-spacing:-1px;line-height:1;margin-bottom:10px;font-variant-numeric:tabular-nums;}
 .spec h4{font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--fg);margin-bottom:8px;}
@@ -324,7 +331,7 @@ html[dir="rtl"] .feature-spotlight{direction:rtl;}
       <a href="#sobre" class="nav-link" data-tl="nav.about">About</a>
       <a href="privacidade.html" class="nav-link" data-tl="nav.privacy">Privacy</a>
       <select class="lang-select" id="langSelect" aria-label="Language"></select>
-      <a href="mailto:support@technelabs.pt" class="nav-link nav-cta" data-tl="nav.contact">Contact</a>
+      <a href="#contacto" class="nav-link nav-cta" data-tl="nav.contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -338,7 +345,7 @@ html[dir="rtl"] .feature-spotlight{direction:rtl;}
         <p class="hero-sub fade-up fade-up-d2" data-tl="hero.sub">Technelabs builds software that solves specific problems in specific industries — precise tools, without complexity.</p>
         <div class="hero-actions fade-up fade-up-d3">
           <a href="#produtos" class="btn btn-primary" data-tl="hero.cta1">See products</a>
-          <a href="mailto:support@technelabs.pt" class="btn btn-secondary" data-tl="hero.cta2">Contact</a>
+          <a href="#contacto" class="btn btn-secondary" data-tl="hero.cta2">Contact</a>
         </div>
       </div>
       <div class="hero-mockup fade-up fade-up-d2">
@@ -545,7 +552,35 @@ html[dir="rtl"] .feature-spotlight{direction:rtl;}
     <p class="fade-up fade-up-d2" data-tl="cta.p">Available on the Google Play Store. Install, create your account and start today.</p>
     <div class="cta-actions fade-up fade-up-d3">
       <a href="/metalpro/" class="btn btn-primary" data-tl="cta.btn1">Learn more</a>
-      <a href="mailto:support@technelabs.pt" class="btn btn-secondary" data-tl="cta.btn2">Request a demo</a>
+      <a href="#contacto" class="btn btn-secondary" data-tl="cta.btn2">Request a demo</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="section-header fade-up">
+      <div class="sheet-num" data-tl="sheet4">SHEET 04 · CONTACT</div>
+      <h2 data-tl="contact.h2">Get in touch</h2>
+      <p class="section-sub" data-tl="contact.sub">Questions, demos or support — we reply on business days.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item fade-up">
+        <h4 data-tl="contact.email">Email</h4>
+        <a class="contact-val" href="mailto:support@technelabs.pt">support@technelabs.pt</a>
+        <button type="button" class="contact-copy" data-copy="support@technelabs.pt" data-tl="contact.copy">Copy</button>
+      </div>
+      <div class="contact-item fade-up fade-up-d1">
+        <h4 data-tl="contact.phone">Phone</h4>
+        <a class="contact-val" href="tel:+351253070600" dir="ltr">+351 253 070 600</a>
+        <button type="button" class="contact-copy" data-copy="+351 253 070 600" data-tl="contact.copy">Copy</button>
+      </div>
+      <div class="contact-item fade-up fade-up-d2">
+        <h4 data-tl="contact.addr">Address</h4>
+        <a class="contact-val" href="https://www.google.com/maps/search/?api=1&amp;query=Travessa+do+Souto+6+4730-164+Vila+Verde+Portugal" target="_blank" rel="noopener">Travessa do Souto nº6<br>4730-164 Vila Verde<br>Portugal</a>
+      </div>
     </div>
   </div>
 </section>
@@ -561,7 +596,7 @@ html[dir="rtl"] .feature-spotlight{direction:rtl;}
     <nav class="footer-links">
       <a href="#produtos" data-tl="footer.products">Products</a>
       <a href="privacidade.html" data-tl="nav.privacy">Privacy</a>
-      <a href="mailto:support@technelabs.pt" data-tl="nav.contact">Contact</a>
+      <a href="#contacto" data-tl="nav.contact">Contact</a>
     </nav>
   </div>
 </footer>
@@ -604,7 +639,7 @@ const LANGS = {
     "sheet3":"FOLHA 03 · COMEÇAR","cta.h2":"Pronto para experimentar o MetalPro?",
     "cta.p":"Disponível na Google Play Store. Instala, cria a tua conta e começa hoje.",
     "cta.btn1":"Saber mais","cta.btn2":"Pedir demonstração",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produtos"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produtos","sheet4":"FOLHA 04 · CONTACTO","contact.h2":"Fale connosco","contact.sub":"Dúvidas, demonstrações ou suporte — respondemos em dias úteis.","contact.email":"Email","contact.phone":"Telefone","contact.addr":"Morada","contact.copy":"Copiar","contact.copied":"Copiado"
   }},
   en:{label:"🇬🇧 EN",dir:"ltr",t:{
     "nav.products":"Products","nav.about":"About","nav.privacy":"Privacy","nav.contact":"Contact",
@@ -636,7 +671,7 @@ const LANGS = {
     "sheet3":"SHEET 03 · GET STARTED","cta.h2":"Ready to try MetalPro?",
     "cta.p":"Available on the Google Play Store. Install, create your account and start today.",
     "cta.btn1":"Learn more","cta.btn2":"Request a demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Products"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Products","sheet4":"SHEET 04 · CONTACT","contact.h2":"Get in touch","contact.sub":"Questions, demos or support — we reply on business days.","contact.email":"Email","contact.phone":"Phone","contact.addr":"Address","contact.copy":"Copy","contact.copied":"Copied"
   }},
   es:{label:"🇪🇸 ES",dir:"ltr",t:{
     "nav.products":"Productos","nav.about":"Sobre","nav.privacy":"Privacidad","nav.contact":"Contacto",
@@ -668,7 +703,7 @@ const LANGS = {
     "sheet3":"HOJA 03 · EMPEZAR","cta.h2":"¿Listo para probar MetalPro?",
     "cta.p":"Disponible en Google Play Store. Instala, crea tu cuenta y empieza hoy.",
     "cta.btn1":"Saber más","cta.btn2":"Solicitar demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Productos"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Productos","sheet4":"HOJA 04 · CONTACTO","contact.h2":"Hable con nosotros","contact.sub":"Dudas, demostraciones o soporte — respondemos en días laborables.","contact.email":"Email","contact.phone":"Teléfono","contact.addr":"Dirección","contact.copy":"Copiar","contact.copied":"Copiado"
   }},
   fr:{label:"🇫🇷 FR",dir:"ltr",t:{
     "nav.products":"Produits","nav.about":"À propos","nav.privacy":"Confidentialité","nav.contact":"Contact",
@@ -700,7 +735,7 @@ const LANGS = {
     "sheet3":"FEUILLE 03 · COMMENCER","cta.h2":"Prêt à essayer MetalPro ?",
     "cta.p":"Disponible sur Google Play Store. Installez, créez votre compte et commencez aujourd'hui.",
     "cta.btn1":"En savoir plus","cta.btn2":"Demander une démo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produits"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produits","sheet4":"FEUILLE 04 · CONTACT","contact.h2":"Contactez-nous","contact.sub":"Questions, démonstrations ou support — nous répondons les jours ouvrés.","contact.email":"E-mail","contact.phone":"Téléphone","contact.addr":"Adresse","contact.copy":"Copier","contact.copied":"Copié"
   }},
   de:{label:"🇩🇪 DE",dir:"ltr",t:{
     "nav.products":"Produkte","nav.about":"Über uns","nav.privacy":"Datenschutz","nav.contact":"Kontakt",
@@ -732,7 +767,7 @@ const LANGS = {
     "sheet3":"BLATT 03 · STARTEN","cta.h2":"Bereit, MetalPro auszuprobieren?",
     "cta.p":"Verfügbar im Google Play Store. Installieren, Konto erstellen und heute starten.",
     "cta.btn1":"Mehr erfahren","cta.btn2":"Demo anfragen",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkte"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkte","sheet4":"BLATT 04 · KONTAKT","contact.h2":"Kontakt aufnehmen","contact.sub":"Fragen, Demos oder Support — wir antworten an Werktagen.","contact.email":"E-Mail","contact.phone":"Telefon","contact.addr":"Adresse","contact.copy":"Kopieren","contact.copied":"Kopiert"
   }},
   nl:{label:"🇳🇱 NL",dir:"ltr",t:{
     "nav.products":"Producten","nav.about":"Over ons","nav.privacy":"Privacy","nav.contact":"Contact",
@@ -764,7 +799,7 @@ const LANGS = {
     "sheet3":"BLAD 03 · STARTEN","cta.h2":"Klaar om MetalPro te proberen?",
     "cta.p":"Beschikbaar in de Google Play Store. Installeer, maak een account aan en begin vandaag.",
     "cta.btn1":"Meer info","cta.btn2":"Demo aanvragen",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Producten"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Producten","sheet4":"BLAD 04 · CONTACT","contact.h2":"Neem contact op","contact.sub":"Vragen, demo's of support — we antwoorden op werkdagen.","contact.email":"E-mail","contact.phone":"Telefoon","contact.addr":"Adres","contact.copy":"Kopiëren","contact.copied":"Gekopieerd"
   }},
   it:{label:"🇮🇹 IT",dir:"ltr",t:{
     "nav.products":"Prodotti","nav.about":"Chi siamo","nav.privacy":"Privacy","nav.contact":"Contatto",
@@ -796,7 +831,7 @@ const LANGS = {
     "sheet3":"FOGLIO 03 · INIZIA","cta.h2":"Pronto a provare MetalPro?",
     "cta.p":"Disponibile su Google Play Store. Installa, crea il tuo account e inizia oggi.",
     "cta.btn1":"Scopri di più","cta.btn2":"Richiedi demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Prodotti"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Prodotti","sheet4":"FOGLIO 04 · CONTATTI","contact.h2":"Contattaci","contact.sub":"Domande, demo o assistenza — rispondiamo nei giorni lavorativi.","contact.email":"Email","contact.phone":"Telefono","contact.addr":"Indirizzo","contact.copy":"Copia","contact.copied":"Copiato"
   }},
   sv:{label:"🇸🇪 SV",dir:"ltr",t:{
     "nav.products":"Produkter","nav.about":"Om oss","nav.privacy":"Integritet","nav.contact":"Kontakt",
@@ -828,7 +863,7 @@ const LANGS = {
     "sheet3":"BLAD 03 · BÖRJA","cta.h2":"Redo att prova MetalPro?",
     "cta.p":"Tillgänglig på Google Play Store. Installera, skapa ett konto och börja idag.",
     "cta.btn1":"Läs mer","cta.btn2":"Begär demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkter"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkter","sheet4":"BLAD 04 · KONTAKT","contact.h2":"Kontakta oss","contact.sub":"Frågor, demo eller support — vi svarar på vardagar.","contact.email":"E-post","contact.phone":"Telefon","contact.addr":"Adress","contact.copy":"Kopiera","contact.copied":"Kopierat"
   }},
   no:{label:"🇳🇴 NO",dir:"ltr",t:{
     "nav.products":"Produkter","nav.about":"Om oss","nav.privacy":"Personvern","nav.contact":"Kontakt",
@@ -860,7 +895,7 @@ const LANGS = {
     "sheet3":"ARK 03 · KOMME I GANG","cta.h2":"Klar til å prøve MetalPro?",
     "cta.p":"Tilgjengelig på Google Play Store. Installer, opprett en konto og start i dag.",
     "cta.btn1":"Les mer","cta.btn2":"Be om demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkter"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkter","sheet4":"ARK 04 · KONTAKT","contact.h2":"Ta kontakt","contact.sub":"Spørsmål, demo eller støtte — vi svarer på hverdager.","contact.email":"E-post","contact.phone":"Telefon","contact.addr":"Adresse","contact.copy":"Kopier","contact.copied":"Kopiert"
   }},
   fi:{label:"🇫🇮 FI",dir:"ltr",t:{
     "nav.products":"Tuotteet","nav.about":"Meistä","nav.privacy":"Tietosuoja","nav.contact":"Yhteystiedot",
@@ -892,7 +927,7 @@ const LANGS = {
     "sheet3":"ARKKI 03 · ALOITA","cta.h2":"Valmis kokeilemaan MetalProta?",
     "cta.p":"Saatavilla Google Play Storessa. Asenna, luo tili ja aloita tänään.",
     "cta.btn1":"Lue lisää","cta.btn2":"Pyydä demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Tuotteet"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Tuotteet","sheet4":"ARKKI 04 · YHTEYS","contact.h2":"Ota yhteyttä","contact.sub":"Kysymykset, esittelyt tai tuki — vastaamme arkipäivisin.","contact.email":"Sähköposti","contact.phone":"Puhelin","contact.addr":"Osoite","contact.copy":"Kopioi","contact.copied":"Kopioitu"
   }},
   pl:{label:"🇵🇱 PL",dir:"ltr",t:{
     "nav.products":"Produkty","nav.about":"O nas","nav.privacy":"Prywatność","nav.contact":"Kontakt",
@@ -924,7 +959,7 @@ const LANGS = {
     "sheet3":"ARKUSZ 03 · ZACZNIJ","cta.h2":"Gotowy, by wypróbować MetalPro?",
     "cta.p":"Dostępny w Google Play Store. Zainstaluj, utwórz konto i zacznij dziś.",
     "cta.btn1":"Dowiedz się więcej","cta.btn2":"Poproś o demo",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkty"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Produkty","sheet4":"ARKUSZ 04 · KONTAKT","contact.h2":"Skontaktuj się","contact.sub":"Pytania, prezentacje lub wsparcie — odpowiadamy w dni robocze.","contact.email":"E-mail","contact.phone":"Telefon","contact.addr":"Adres","contact.copy":"Kopiuj","contact.copied":"Skopiowano"
   }},
   tr:{label:"🇹🇷 TR",dir:"ltr",t:{
     "nav.products":"Ürünler","nav.about":"Hakkımızda","nav.privacy":"Gizlilik","nav.contact":"İletişim",
@@ -956,7 +991,7 @@ const LANGS = {
     "sheet3":"SAYFA 03 · BAŞLA","cta.h2":"MetalPro'yu denemeye hazır mısınız?",
     "cta.p":"Google Play Store'da mevcut. Yükleyin, hesap oluşturun ve bugün başlayın.",
     "cta.btn1":"Daha fazla bilgi","cta.btn2":"Demo talep et",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Ürünler"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"Ürünler","sheet4":"PAFTA 04 · İLETİŞİM","contact.h2":"Bize ulaşın","contact.sub":"Sorular, demo veya destek — iş günlerinde yanıt veriyoruz.","contact.email":"E-posta","contact.phone":"Telefon","contact.addr":"Adres","contact.copy":"Kopyala","contact.copied":"Kopyalandı"
   }},
   ko:{label:"🇰🇷 KO",dir:"ltr",t:{
     "nav.products":"제품","nav.about":"회사 소개","nav.privacy":"개인정보","nav.contact":"연락처",
@@ -988,7 +1023,7 @@ const LANGS = {
     "sheet3":"시트 03 · 시작","cta.h2":"MetalPro를 사용해 볼 준비가 되셨나요?",
     "cta.p":"Google Play Store에서 이용 가능합니다. 설치하고, 계정을 만들고, 오늘 시작하세요.",
     "cta.btn1":"자세히 알아보기","cta.btn2":"데모 요청",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"제품"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"제품","sheet4":"시트 04 · 연락처","contact.h2":"문의하기","contact.sub":"질문, 데모 또는 지원 — 영업일에 답변드립니다.","contact.email":"이메일","contact.phone":"전화","contact.addr":"주소","contact.copy":"복사","contact.copied":"복사됨"
   }},
   ja:{label:"🇯🇵 JA",dir:"ltr",t:{
     "nav.products":"製品","nav.about":"会社概要","nav.privacy":"プライバシー","nav.contact":"お問い合わせ",
@@ -1020,7 +1055,7 @@ const LANGS = {
     "sheet3":"シート03 · 始める","cta.h2":"MetalProを試す準備はできていますか？",
     "cta.p":"Google Play Storeで利用可能です。インストールして、アカウントを作成し、今日から始めましょう。",
     "cta.btn1":"詳細を見る","cta.btn2":"デモをリクエスト",
-    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"製品"
+    "footer.copy":"© 2026 TECHNELABS · VILA VERDE, PORTUGAL","footer.products":"製品","sheet4":"シート 04 · お問い合わせ","contact.h2":"お問い合わせ","contact.sub":"ご質問、デモ、サポート — 営業日にご返信します。","contact.email":"メール","contact.phone":"電話","contact.addr":"住所","contact.copy":"コピー","contact.copied":"コピーしました"
   }},
   zh:{label:"🇨🇳 ZH",dir:"ltr",t:{
     "nav.products":"产品","nav.about":"关于我们","nav.privacy":"隐私","nav.contact":"联系",
@@ -1052,7 +1087,7 @@ const LANGS = {
     "sheet3":"图纸03 · 开始","cta.h2":"准备好尝试MetalPro了吗？",
     "cta.p":"在Google Play商店提供。安装、创建账户并立即开始。",
     "cta.btn1":"了解更多","cta.btn2":"申请演示",
-    "footer.copy":"© 2026 TECHNELABS · 葡萄牙维拉维尔迪","footer.products":"产品"
+    "footer.copy":"© 2026 TECHNELABS · 葡萄牙维拉维尔迪","footer.products":"产品","sheet4":"图纸 04 · 联系","contact.h2":"联系我们","contact.sub":"问题、演示或支持 — 我们在工作日回复。","contact.email":"邮箱","contact.phone":"电话","contact.addr":"地址","contact.copy":"复制","contact.copied":"已复制"
   }},
   ru:{label:"🇷🇺 RU",dir:"ltr",t:{
     "nav.products":"Продукты","nav.about":"О нас","nav.privacy":"Конфиденциальность","nav.contact":"Контакт",
@@ -1084,7 +1119,7 @@ const LANGS = {
     "sheet3":"ЛИСТ 03 · НАЧАТЬ","cta.h2":"Готовы попробовать MetalPro?",
     "cta.p":"Доступно в Google Play Store. Установите, создайте аккаунт и начните сегодня.",
     "cta.btn1":"Узнать больше","cta.btn2":"Запросить демо",
-    "footer.copy":"© 2026 TECHNELABS · ВИЛА-ВЕРДИ, ПОРТУГАЛИЯ","footer.products":"Продукты"
+    "footer.copy":"© 2026 TECHNELABS · ВИЛА-ВЕРДИ, ПОРТУГАЛИЯ","footer.products":"Продукты","sheet4":"ЛИСТ 04 · КОНТАКТЫ","contact.h2":"Свяжитесь с нами","contact.sub":"Вопросы, демонстрация или поддержка — отвечаем в рабочие дни.","contact.email":"Эл. почта","contact.phone":"Телефон","contact.addr":"Адрес","contact.copy":"Копировать","contact.copied":"Скопировано"
   }},
   ar:{label:"🇸🇦 AR",dir:"rtl",t:{
     "nav.products":"المنتجات","nav.about":"من نحن","nav.privacy":"الخصوصية","nav.contact":"اتصل بنا",
@@ -1116,7 +1151,7 @@ const LANGS = {
     "sheet3":"ورقة 03 · ابدأ","cta.h2":"هل أنت مستعد لتجربة MetalPro؟",
     "cta.p":"متاح على Google Play Store. ثبّت وأنشئ حساباً وابدأ اليوم.",
     "cta.btn1":"اعرف المزيد","cta.btn2":"طلب عرض توضيحي",
-    "footer.copy":"© 2026 TECHNELABS · فيلا فيردي، البرتغال","footer.products":"المنتجات"
+    "footer.copy":"© 2026 TECHNELABS · فيلا فيردي، البرتغال","footer.products":"المنتجات","sheet4":"اللوحة 04 · اتصل بنا","contact.h2":"تواصل معنا","contact.sub":"أسئلة أو عروض توضيحية أو دعم — نرد في أيام العمل.","contact.email":"البريد الإلكتروني","contact.phone":"الهاتف","contact.addr":"العنوان","contact.copy":"نسخ","contact.copied":"تم النسخ"
   }}
 };
 
@@ -1161,4 +1196,13 @@ function tlApply(lang) {
   const code = nav.slice(0,2);
   tlApply(LANG_DETECT_MAP[code] || 'en');
 })();
+</script>
+<script>
+document.querySelectorAll('.contact-copy').forEach(function(b){b.addEventListener('click',function(){
+  var v=b.dataset.copy,o=b.textContent;
+  var done=function(){var lang=null;try{lang=localStorage.getItem('tl-lang')}catch(e){}
+    var d=(LANGS[lang]&&LANGS[lang].t['contact.copied'])||'✓';b.textContent=d;setTimeout(function(){b.textContent=o},1500)};
+  if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,function(){})}
+  else{var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}
+})});
 </script>
